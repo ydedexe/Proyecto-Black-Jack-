@@ -3,56 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Juego académico de blackjack con fichas virtuales.">
+
+    <meta
+        name="description"
+        content="Proyecto académico de blackjack con fichas virtuales y un asistente de estrategia."
+    >
+    <meta
+        name="keywords"
+        content="blackjack, cartas, fichas virtuales, proyecto académico, APIs"
+    >
+    <meta
+        name="author"
+        content="Mateo Andres Torrez Viricochea, Pedro Cesar Mamani Colque y Adrian Alberto Tenorio Quispe"
+    >
+
+    <meta property="og:title" content="Blackjack — Mesa de juego">
+    <meta
+        property="og:description"
+        content="Practica blackjack con fichas virtuales y consulta recomendaciones de estrategia."
+    >
+    <meta property="og:type" content="website">
+
     <title>Blackjack — Mesa de juego</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+        rel="stylesheet"
+    >
     <link rel="stylesheet" href="styles.css">
+
+    <!-- Cambiar app.js si el archivo JavaScript tiene otro nombre. -->
+    <script src="app.js" defer></script>
 </head>
 
 <body>
-    <header>
-        <h1>Blackjack</h1>
-        <p>Acércate a 21 sin pasarte.</p>
-        <p>Proyecto académico con fichas virtuales sin valor monetario.</p>
+    <!--
+        BEM:
+        bloque
+        bloque__elemento
+        bloque--modificador
 
-        <nav aria-label="Navegación principal">
-            <a href="#mesa">Jugar</a>
-            <a href="#reglas">Reglas</a>
-            <a href="#apis">APIs</a>
-            <a href="#equipo">Equipo</a>
+        Se conservan los id para la integración con JavaScript y el CSS existente.
+        Las clases puntos y acciones se mantienen como compatibilidad con ese CSS.
+        Las nuevas clases BEM permiten organizar los estilos posteriores.
+    -->
+
+    <header class="header" id="inicio">
+        <h1 class="header__logo">♠ Blackjack</h1>
+
+        <p class="header__subtitle">
+            Acércate a 21 sin pasarte.
+        </p>
+
+        <p class="header__description">
+            Proyecto académico con fichas virtuales sin valor monetario.
+        </p>
+
+        <nav class="header__nav" aria-label="Navegación principal">
+            <a class="header__link" href="#mesa">Jugar</a>
+            <a class="header__link" href="#historial">Historial</a>
+            <a class="header__link" href="#reglas">Reglas</a>
+            <a class="header__link" href="#apis">APIs</a>
+            <a class="header__link" href="#equipo">Equipo</a>
         </nav>
     </header>
 
-    <main>
-        <!-- Estructura HTML: los controles requieren JavaScript y backend. -->
-        <!-- La API key debe guardarse en el servidor, nunca en este archivo. -->
+    <main class="main">
+        <section
+            class="mesa"
+            id="mesa"
+            aria-labelledby="titulo-mesa"
+        >
+            <h2 class="mesa__title" id="titulo-mesa">
+                Mesa de juego
+            </h2>
 
-        <section id="mesa" aria-labelledby="titulo-mesa">
-            <h2 id="titulo-mesa">Mesa de juego</h2>
+            <aside
+                class="marcador"
+                aria-labelledby="titulo-marcador"
+            >
+                <h3 class="marcador__title" id="titulo-marcador">
+                    Marcador
+                </h3>
 
-            <aside aria-labelledby="titulo-marcador">
-                <h3 id="titulo-marcador">Marcador</h3>
+                <dl class="marcador__list">
+                    <dt class="marcador__label">Saldo de fichas</dt>
+                    <dd class="marcador__item">
+                        <output class="marcador__value" id="saldo">1000</output>
+                    </dd>
 
-                <dl>
-                    <dt>Saldo de fichas</dt>
-                    <dd><output id="saldo">1000</output></dd>
+                    <dt class="marcador__label">Apuesta actual</dt>
+                    <dd class="marcador__item">
+                        <output class="marcador__value" id="apuesta-actual">0</output>
+                    </dd>
 
-                    <dt>Apuesta actual</dt>
-                    <dd><output id="apuesta-actual">0</output></dd>
+                    <dt class="marcador__label">Cartas restantes</dt>
+                    <dd class="marcador__item">
+                        <output class="marcador__value" id="cartas-restantes">—</output>
+                    </dd>
 
-                    <dt>Cartas restantes</dt>
-                    <dd><output id="cartas-restantes">—</output></dd>
-
-                    <dt>Estado de la ronda</dt>
-                    <dd><output id="estado-ronda">Sin iniciar</output></dd>
+                    <dt class="marcador__label">Estado de la ronda</dt>
+                    <dd class="marcador__item">
+                        <output class="marcador__value" id="estado-ronda">
+                            Sin iniciar
+                        </output>
+                    </dd>
                 </dl>
             </aside>
 
-            <form id="formulario-apuesta">
-                <fieldset>
-                    <legend>Preparar la ronda</legend>
+            <form class="apuesta" id="formulario-apuesta">
+                <fieldset class="apuesta__fieldset">
+                    <legend class="apuesta__legend">
+                        Preparar la ronda
+                    </legend>
 
-                    <label for="cantidad-apuesta">Fichas que deseas apostar:</label>
+                    <label
+                        class="apuesta__label"
+                        for="cantidad-apuesta"
+                    >
+                        Fichas que deseas apostar:
+                    </label>
+
                     <input
+                        class="apuesta__input"
                         type="number"
                         id="cantidad-apuesta"
                         name="apuesta"
@@ -64,202 +137,434 @@
                         required
                     >
 
-                    <p id="ayuda-apuesta">
+                    <p class="apuesta__help" id="ayuda-apuesta">
                         Apuesta en múltiplos de 10, sin superar tu saldo.
                     </p>
 
-                    <button id="boton-iniciar" type="button">
+                    <!-- JavaScript debe validar el formulario y el saldo. -->
+                    <button
+                        class="boton boton--principal"
+                        id="boton-iniciar"
+                        type="button"
+                    >
                         Apostar y repartir
                     </button>
                 </fieldset>
             </form>
 
-            <section id="zona-crupier" aria-labelledby="titulo-crupier">
-                <h3 id="titulo-crupier">Crupier</h3>
+            <!-- Este contenedor activa los estilos .tapete del CSS existente. -->
+            <div class="tapete">
+                <section
+                    class="mano mano--crupier"
+                    id="zona-crupier"
+                    aria-labelledby="titulo-crupier"
+                >
+                    <h3 class="mano__title" id="titulo-crupier">
+                        Crupier
+                    </h3>
 
-                <p>
-                    Puntuación visible:
-                    <output id="puntos-crupier">—</output>
-                </p>
+                    <p class="mano__score puntos">
+                        <span class="mano__label">Puntuación visible:</span>
+                        <output
+                            class="mano__value"
+                            id="puntos-crupier"
+                        >—</output>
+                    </p>
 
-                <ul id="cartas-crupier" aria-label="Cartas del crupier">
-                    <li>Esperando el reparto.</li>
-                </ul>
+                    <!--
+                        JavaScript inserta aquí las cartas del crupier.
+                        Para mantener BEM, cada li generado puede usar:
+                        class="mano__card"
+                    -->
+                    <ul
+                        class="mano__cards"
+                        id="cartas-crupier"
+                        aria-label="Cartas del crupier"
+                    >
+                        <li class="mano__card mano__card--placeholder">
+                            Esperando el reparto.
+                        </li>
+                    </ul>
 
-                <p>Una carta permanecerá oculta durante tu turno.</p>
-            </section>
+                    <p class="mano__help">
+                        Una carta permanecerá oculta durante tu turno.
+                    </p>
+                </section>
 
-            <section id="zona-jugador" aria-labelledby="titulo-jugador">
-                <h3 id="titulo-jugador">Tu mano</h3>
+                <section
+                    class="mano mano--jugador"
+                    id="zona-jugador"
+                    aria-labelledby="titulo-jugador"
+                >
+                    <h3 class="mano__title" id="titulo-jugador">
+                        Tu mano
+                    </h3>
 
-                <p>
-                    Puntuación:
-                    <output id="puntos-jugador">—</output>
-                </p>
+                    <p class="mano__score puntos">
+                        <span class="mano__label">Puntuación:</span>
+                        <output
+                            class="mano__value"
+                            id="puntos-jugador"
+                        >—</output>
+                    </p>
 
-                <p>
-                    Tipo de mano:
-                    <output id="tipo-mano">—</output>
-                </p>
+                    <p class="mano__type">
+                        Tipo de mano:
+                        <output
+                            class="mano__type-value"
+                            id="tipo-mano"
+                        >—</output>
+                    </p>
 
-                <ul id="cartas-jugador" aria-label="Tus cartas">
-                    <li>Esperando el reparto.</li>
-                </ul>
+                    <!-- JavaScript inserta aquí las cartas del jugador. -->
+                    <ul
+                        class="mano__cards"
+                        id="cartas-jugador"
+                        aria-label="Tus cartas"
+                    >
+                        <li class="mano__card mano__card--placeholder">
+                            Esperando el reparto.
+                        </li>
+                    </ul>
 
-                <fieldset>
-                    <legend>Acciones del jugador</legend>
+                    <fieldset class="mano__actions acciones">
+                        <legend class="mano__legend">
+                            Acciones del jugador
+                        </legend>
 
-                    <button id="boton-pedir" type="button" disabled>
-                        Pedir carta
-                    </button>
+                        <button
+                            class="boton boton--juego"
+                            id="boton-pedir"
+                            type="button"
+                            disabled
+                        >
+                            Pedir carta
+                        </button>
 
-                    <button id="boton-plantarse" type="button" disabled>
-                        Plantarse
-                    </button>
+                        <button
+                            class="boton boton--juego"
+                            id="boton-plantarse"
+                            type="button"
+                            disabled
+                        >
+                            Plantarse
+                        </button>
 
-                    <button id="boton-doblar" type="button" disabled>
-                        Doblar apuesta
-                    </button>
+                        <button
+                            class="boton boton--juego"
+                            id="boton-doblar"
+                            type="button"
+                            disabled
+                        >
+                            Doblar apuesta
+                        </button>
 
-                    <button id="boton-dividir" type="button" disabled>
-                        Dividir pareja
-                    </button>
-                </fieldset>
-            </section>
+                        <button
+                            class="boton boton--juego"
+                            id="boton-dividir"
+                            type="button"
+                            disabled
+                        >
+                            Dividir pareja
+                        </button>
+                    </fieldset>
+                </section>
+            </div>
 
-            <section id="asistente" aria-labelledby="titulo-asistente">
-                <h3 id="titulo-asistente">Asistente de estrategia</h3>
+            <section
+                class="asistente"
+                id="asistente"
+                aria-labelledby="titulo-asistente"
+            >
+                <h3 class="asistente__title" id="titulo-asistente">
+                    Asistente de estrategia
+                </h3>
 
-                <button id="boton-sugerencia" type="button" disabled>
+                <button
+                    class="boton boton--consulta"
+                    id="boton-sugerencia"
+                    type="button"
+                    disabled
+                >
                     Consultar jugada recomendada
                 </button>
 
-                <p id="sugerencia" role="status">
+                <p
+                    class="asistente__suggestion"
+                    id="sugerencia"
+                    role="status"
+                >
                     Inicia una ronda para consultar una sugerencia.
                 </p>
 
-                <button id="boton-probabilidad" type="button" disabled>
+                <button
+                    class="boton boton--consulta"
+                    id="boton-probabilidad"
+                    type="button"
+                    disabled
+                >
                     Consultar probabilidad del crupier
                 </button>
 
-                <p>
+                <p class="asistente__probability">
                     Probabilidad aproximada de que el crupier supere 21:
-                    <output id="probabilidad-crupier">—</output>
+                    <output
+                        class="asistente__value"
+                        id="probabilidad-crupier"
+                    >—</output>
                 </p>
 
-                <p>Las recomendaciones son educativas y no garantizan ganar.</p>
+                <p class="asistente__notice">
+                    Las recomendaciones son educativas y no garantizan ganar.
+                </p>
             </section>
 
-            <section id="resultado" aria-labelledby="titulo-resultado">
-                <h3 id="titulo-resultado">Resultado de la ronda</h3>
+            <section
+                class="resultado"
+                id="resultado"
+                aria-labelledby="titulo-resultado"
+            >
+                <h3 class="resultado__title" id="titulo-resultado">
+                    Resultado de la ronda
+                </h3>
 
-                <p id="mensaje-resultado" role="status" aria-live="polite">
+                <p
+                    class="resultado__message"
+                    id="mensaje-resultado"
+                    role="status"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >
                     Prepara tu apuesta para comenzar.
                 </p>
 
-                <p id="mensaje-error" role="alert" hidden></p>
+                <p
+                    class="resultado__message resultado__message--error"
+                    id="mensaje-error"
+                    role="alert"
+                    hidden
+                ></p>
 
-                <button id="boton-nueva-ronda" type="button" disabled>
+                <button
+                    class="boton boton--principal"
+                    id="boton-nueva-ronda"
+                    type="button"
+                    disabled
+                >
                     Nueva ronda
                 </button>
             </section>
         </section>
 
-        <section id="historial" aria-labelledby="titulo-historial">
-            <h2 id="titulo-historial">Historial de la sesión</h2>
+        <section
+            class="historial"
+            id="historial"
+            aria-labelledby="titulo-historial"
+        >
+            <h2 class="historial__title" id="titulo-historial">
+                Historial de la sesión
+            </h2>
 
-            <table>
-                <caption>Resultados de las rondas finalizadas</caption>
+            <table class="historial__table">
+                <caption class="historial__caption">
+                    Resultados de las rondas finalizadas
+                </caption>
 
-                <thead>
-                    <tr>
-                        <th scope="col">Ronda</th>
-                        <th scope="col">Apuesta</th>
-                        <th scope="col">Tu puntuación</th>
-                        <th scope="col">Crupier</th>
-                        <th scope="col">Resultado</th>
-                        <th scope="col">Saldo final</th>
+                <thead class="historial__head">
+                    <tr class="historial__row">
+                        <th class="historial__heading" scope="col">Ronda</th>
+                        <th class="historial__heading" scope="col">Apuesta</th>
+                        <th class="historial__heading" scope="col">Tu puntuación</th>
+                        <th class="historial__heading" scope="col">Crupier</th>
+                        <th class="historial__heading" scope="col">Resultado</th>
+                        <th class="historial__heading" scope="col">Saldo final</th>
                     </tr>
                 </thead>
 
-                <tbody id="filas-historial">
-                    <tr>
-                        <td colspan="6">Todavía no hay rondas registradas.</td>
+                <!-- JavaScript agrega las filas de las rondas finalizadas. -->
+                <tbody class="historial__body" id="filas-historial">
+                    <tr class="historial__row historial__row--empty">
+                        <td class="historial__cell" colspan="6">
+                            Todavía no hay rondas registradas.
+                        </td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
-        <section id="reglas" aria-labelledby="titulo-reglas">
-            <h2 id="titulo-reglas">Reglas propuestas</h2>
+        <section
+            class="reglas"
+            id="reglas"
+            aria-labelledby="titulo-reglas"
+        >
+            <h2 class="reglas__title" id="titulo-reglas">
+                Reglas propuestas
+            </h2>
 
-            <ul>
-                <li>El objetivo es superar al crupier sin pasar de 21.</li>
-                <li>Las cartas del 2 al 10 conservan su valor.</li>
-                <li>La jota, la reina y el rey valen 10.</li>
-                <li>El as vale 1 u 11, según convenga a la mano.</li>
-                <li>Un as y una carta de valor 10 forman blackjack natural.</li>
-                <li>El crupier pide por debajo de 17 y se planta en todo 17.</li>
-                <li>Doblar exige dos cartas y saldo para duplicar la apuesta.</li>
-                <li>Al doblar, recibes una sola carta y termina tu turno.</li>
-                <li>Dividir una pareja crea dos manos con apuestas iguales.</li>
-                <li>Las acciones disponibles dependen del estado de la ronda.</li>
+            <ul class="reglas__list">
+                <li class="reglas__item">
+                    El objetivo es superar al crupier sin pasar de 21.
+                </li>
+                <li class="reglas__item">
+                    Las cartas del 2 al 10 conservan su valor.
+                </li>
+                <li class="reglas__item">
+                    La jota, la reina y el rey valen 10.
+                </li>
+                <li class="reglas__item">
+                    El as vale 1 u 11, según convenga a la mano.
+                </li>
+                <li class="reglas__item">
+                    Un as y una carta de valor 10 forman blackjack natural
+                    con las dos cartas iniciales, antes de dividir.
+                </li>
+                <li class="reglas__item">
+                    El crupier pide por debajo de 17 y se planta en todo 17.
+                </li>
+                <li class="reglas__item">
+                    Doblar exige dos cartas y saldo para duplicar la apuesta.
+                </li>
+                <li class="reglas__item">
+                    Al doblar, recibes una sola carta y termina tu turno.
+                </li>
+                <li class="reglas__item">
+                    Dividir una pareja crea dos manos con apuestas iguales.
+                </li>
+                <li class="reglas__item">
+                    Las acciones disponibles dependen del estado de la ronda.
+                </li>
             </ul>
 
-            <details>
-                <summary>Pagos en fichas virtuales</summary>
-                <p>La apuesta se descuenta al comenzar la ronda.</p>
+            <details class="reglas__payments">
+                <summary class="reglas__summary">
+                    Pagos en fichas virtuales
+                </summary>
 
-                <ul>
-                    <li>Victoria normal: se devuelve el doble de la apuesta.</li>
-                    <li>Blackjack natural ganador: se devuelve 2,5 veces la apuesta.</li>
-                    <li>Empate: se devuelve la apuesta.</li>
-                    <li>Derrota: no se devuelven fichas.</li>
+                <p class="reglas__description">
+                    La apuesta se descuenta al comenzar la ronda.
+                </p>
+
+                <ul class="reglas__list">
+                    <li class="reglas__item">
+                        Victoria normal: se devuelve el doble de la apuesta.
+                    </li>
+                    <li class="reglas__item">
+                        Blackjack natural ganador: se devuelve 2,5 veces la apuesta.
+                    </li>
+                    <li class="reglas__item">
+                        Empate: se devuelve la apuesta.
+                    </li>
+                    <li class="reglas__item">
+                        Derrota: no se devuelven fichas.
+                    </li>
                 </ul>
 
-                <p>Los importes devueltos incluyen la apuesta inicial.</p>
+                <p class="reglas__description">
+                    Los importes devueltos incluyen la apuesta inicial.
+                </p>
             </details>
         </section>
 
-        <section id="apis" aria-labelledby="titulo-apis">
-            <h2 id="titulo-apis">APIs previstas para el proyecto</h2>
+        <section
+            class="apis"
+            id="apis"
+            aria-labelledby="titulo-apis"
+        >
+            <h2 class="apis__title" id="titulo-apis">
+                APIs previstas para el proyecto
+            </h2>
 
-            <article>
-                <h3>Deck of Cards API</h3>
-                <p>Proporcionará la baraja y las imágenes de las cartas.</p>
+            <article class="api api--cartas">
+                <h3 class="api__title">Deck of Cards API</h3>
 
-                <ul>
-                    <li><code>GET /v1/deck</code>: crear el mazo.</li>
-                    <li><code>GET /v1/draw</code>: extraer cartas.</li>
-                    <li><code>GET /v1/shuffle</code>: barajar el mazo.</li>
+                <p class="api__description">
+                    Servicio previsto para crear la baraja y obtener cartas.
+                    El JavaScript también incluye un mazo local de respaldo.
+                </p>
+
+                <ul class="api__endpoints">
+                    <li class="api__endpoint">
+                        <code class="api__code">GET /v1/deck</code>:
+                        crear el mazo.
+                    </li>
+                    <li class="api__endpoint">
+                        <code class="api__code">GET /v1/draw</code>:
+                        extraer cartas.
+                    </li>
+                    <li class="api__endpoint">
+                        <code class="api__code">GET /v1/shuffle</code>:
+                        barajar el mazo.
+                    </li>
                 </ul>
             </article>
 
-            <article>
-                <h3>Blackjack Strategy API</h3>
-                <p>Permitirá analizar las manos y consultar recomendaciones.</p>
+            <article class="api api--estrategia">
+                <h3 class="api__title">Blackjack Strategy API</h3>
 
-                <ul>
-                    <li><code>GET /v1/hand-value</code>: calcular la mano.</li>
-                    <li><code>GET /v1/strategy</code>: consultar una jugada.</li>
-                    <li><code>GET /v1/dealer-odds</code>: consultar probabilidades.</li>
+                <p class="api__description">
+                    Servicio previsto para analizar las manos y consultar
+                    recomendaciones. El JavaScript incluye sugerencias
+                    simplificadas y probabilidades locales de respaldo.
+                </p>
+
+                <ul class="api__endpoints">
+                    <li class="api__endpoint">
+                        <code class="api__code">GET /v1/hand-value</code>:
+                        calcular la mano.
+                    </li>
+                    <li class="api__endpoint">
+                        <code class="api__code">GET /v1/strategy</code>:
+                        consultar una jugada.
+                    </li>
+                    <li class="api__endpoint">
+                        <code class="api__code">GET /v1/dealer-odds</code>:
+                        consultar probabilidades.
+                    </li>
                 </ul>
             </article>
         </section>
 
-        <section id="equipo" aria-labelledby="titulo-equipo">
-            <h2 id="titulo-equipo">Integrantes</h2>
+        <section
+            class="equipo"
+            id="equipo"
+            aria-labelledby="titulo-equipo"
+        >
+            <h2 class="equipo__title" id="titulo-equipo">
+                Integrantes
+            </h2>
 
-            <ul>
-                <li>Mateo Andres Torrez Viricochea</li>
-                <li>Pedro Cesar Mamani Colque</li>
-                <li>Adrian Alberto Tenorio Quispe</li>
+            <ul class="equipo__list">
+                <li class="equipo__member">
+                    Mateo Andres Torrez Viricochea
+                </li>
+                <li class="equipo__member">
+                    Pedro Cesar Mamani Colque
+                </li>
+                <li class="equipo__member">
+                    Adrian Alberto Tenorio Quispe
+                </li>
             </ul>
         </section>
     </main>
 
-    <footer>
-        <p>Blackjack — Proyecto académico de desarrollo web.</p>
+    <footer class="footer">
+        <p class="footer__text">
+            Blackjack — Proyecto académico de desarrollo web.
+        </p>
+
+        <p class="footer__notice">
+            Las fichas son virtuales y no pueden cambiarse por dinero.
+        </p>
+
+        <a class="footer__link" href="#inicio">
+            Volver al inicio
+        </a>
     </footer>
+
+    <noscript>
+        <p>
+            Necesitas activar JavaScript para utilizar los controles del juego.
+        </p>
+    </noscript>
 </body>
 </html>
