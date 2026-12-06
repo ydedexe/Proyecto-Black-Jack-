@@ -1,0 +1,33 @@
+.equipo {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: var(--spacing-large);
+    background-color: var(--color-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+}
+
+.equipo__title {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-large);
+}
+
+.equipo__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-medium);
+    list-style: none;
+}
+
+.equipo__member {
+    padding: var(--spacing-small) var(--spacing-large);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 8px;
+    box-shadow: var(--shadow-small);
+    text-align: center;
+}
