@@ -1,0 +1,14 @@
+.mesa {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-large);
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.mesa__title {
+    font-size: var(--font-size-xl);
+    color: var(--color-primary);
+    text-align: center;
+}

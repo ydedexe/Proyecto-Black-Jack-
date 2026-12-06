@@ -1,0 +1,35 @@
+.marcador {
+    padding: var(--spacing-large);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+}
+
+.marcador__title {
+    font-size: var(--font-size-large);
+    color: var(--color-secondary);
+    margin-bottom: var(--spacing-medium);
+}
+
+.marcador__list {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--spacing-small) var(--spacing-medium);
+    align-items: center;
+}
+
+.marcador__label {
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.marcador__item {
+    text-align: right;
+}
+
+.marcador__value {
+    font-size: var(--font-size-large);
+    font-weight: 700;
+    color: var(--color-secondary);
+}

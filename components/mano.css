@@ -1,0 +1,126 @@
+.mano {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-small);
+    text-align: center;
+}
+
+.mano__title {
+    font-size: var(--font-size-large);
+    color: var(--color-secondary);
+}
+
+.mano__label {
+    opacity: 0.9;
+}
+
+.mano__value,
+.mano__type-value {
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.mano__help {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.mano__cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-medium);
+    min-height: 120px;
+    list-style: none;
+}
+
+.mano__card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    min-height: 100px;
+    padding: var(--spacing-small) var(--spacing-medium);
+    background-color: var(--color-white);
+    color: var(--color-text);
+    border-radius: 8px;
+    box-shadow: var(--shadow-medium);
+    font-size: var(--font-size-large);
+    font-weight: 700;
+    overflow: hidden;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Si JavaScript inserta imágenes de la Deck of Cards API */
+.mano__card img,
+.mano__image {
+    display: block;
+    width: 80px;
+    border-radius: 6px;
+}
+
+/* Modificador: texto "Esperando el reparto." */
+.mano__card--placeholder {
+    min-width: 200px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--color-white);
+    border: 2px dashed rgba(255, 255, 255, 0.4);
+    box-shadow: none;
+    font-size: 0.9rem;
+    font-weight: 400;
+    animation: none;
+}
+
+/* Modificador: carta oculta del crupier (reverso) */
+.mano__card--hidden {
+    background: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-primary-light)
+    );
+    color: var(--color-secondary);
+    border: 3px solid var(--color-secondary);
+}
+
+.mano__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-medium);
+    padding: var(--spacing-medium);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+}
+
+.mano__legend {
+    padding: 0 var(--spacing-small);
+    color: var(--color-secondary);
+    font-weight: 700;
+}
+
+/* Clases de compatibilidad del HTML */
+.puntos {
+    font-size: var(--font-size-large);
+}
+
+.acciones {
+    justify-content: center;
+}
+
+.mano__score {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-small);
+}
+
+/* Modificadores: cada mano con su identidad */
+.mano--crupier .mano__title {
+    color: var(--color-white);
+}
+
+.mano--jugador {
+    padding-top: var(--spacing-large);
+    border-top: 2px dashed rgba(255, 215, 0, 0.5);
+}

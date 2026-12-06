@@ -1,0 +1,63 @@
+.boton {
+    padding: var(--spacing-medium) var(--spacing-large);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-medium);
+}
+
+.boton:hover {
+    transform: scale(1.03);
+    box-shadow: var(--shadow-medium);
+}
+
+.boton:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.6);
+}
+
+/* Modificador: acción principal (apostar, nueva ronda) */
+.boton--principal {
+    background-color: var(--color-secondary);
+    color: var(--color-text);
+}
+
+.boton--principal:hover {
+    background-color: #ffed4a;
+}
+
+/* Modificador: acciones del jugador (pedir, plantarse, doblar, dividir) */
+.boton--juego {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-color: var(--color-secondary);
+}
+
+.boton--juego:hover {
+    background-color: var(--color-primary-light);
+}
+
+/* Modificador: consultas al asistente */
+.boton--consulta {
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.boton--consulta:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+/* Estado deshabilitado: va al final para ganar a los modificadores */
+.boton:disabled {
+    background-color: #c9cfcb;
+    color: var(--color-text-light);
+    border-color: transparent;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
