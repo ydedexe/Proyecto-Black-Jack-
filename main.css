@@ -1,0 +1,17 @@
+/* Punto de entrada: solo importa los archivos, igual que el ejemplo de clase */
+@import url("base/variables.css");
+@import url("base/reset.css");
+@import url("components/header.css");
+@import url("components/boton.css");
+@import url("components/mesa.css");
+@import url("components/marcador.css");
+@import url("components/apuesta.css");
+@import url("components/tapete.css");
+@import url("components/mano.css");
+@import url("components/asistente.css");
+@import url("components/resultado.css");
+@import url("components/historial.css");
+@import url("components/reglas.css");
+@import url("components/apis.css");
+@import url("components/equipo.css");
+@import url("components/footer.css");

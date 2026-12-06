@@ -1,0 +1,39 @@
+:root {
+    /* Colores: verde de mesa de casino + dorado de las fichas */
+    --color-primary: #0a3d2a;
+    --color-primary-light: #14633f;
+    --color-secondary: #ffd700;
+    --color-background: #eef2ee;
+    --color-text: #1f2933;
+    --color-text-light: #5c6b66;
+    --color-white: #ffffff;
+    --color-felt: #0b5d38;
+    --color-felt-light: #12804f;
+    --color-wood: #5a3a1e;
+    --color-success: #1b7a3d;
+    --color-danger: #b3261e;
+    --color-danger-light: #fdecea;
+
+    /* Espaciados */
+    --spacing-small: 8px;
+    --spacing-medium: 16px;
+    --spacing-large: 24px;
+    --spacing-xl: 32px;
+    --spacing-xxl: 48px;
+
+    /* Tipografía */
+    --font-family: 'Roboto', Arial, sans-serif;
+    --font-size-base: 16px;
+    --font-size-large: 1.25rem;
+    --font-size-xl: 2rem;
+    --font-size-xxl: 3.5rem;
+
+    /* Sombras */
+    --shadow-small: 0 2px 4px rgba(0,0,0,0.1);
+    --shadow-medium: 0 4px 8px rgba(0,0,0,0.15);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.25);
+
+    /* Transiciones */
+    --transition-fast: 0.2s ease;
+    --transition-medium: 0.3s ease;
+}
