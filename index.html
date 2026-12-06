@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="styles.css">
 
     <!-- Cambiar app.js si el archivo JavaScript tiene otro nombre. -->
-    <script src="app.js" defer></script>
+    <script src="App.js" defer></script>
 </head>
 
 <body>
@@ -261,15 +261,6 @@
                         >
                             Doblar apuesta
                         </button>
-
-                        <button
-                            class="boton boton--juego"
-                            id="boton-dividir"
-                            type="button"
-                            disabled
-                        >
-                            Dividir pareja
-                        </button>
                     </fieldset>
                 </section>
             </div>
@@ -419,7 +410,7 @@
                 </li>
                 <li class="reglas__item">
                     Un as y una carta de valor 10 forman blackjack natural
-                    con las dos cartas iniciales, antes de dividir.
+                    con las dos cartas iniciales.
                 </li>
                 <li class="reglas__item">
                     El crupier pide por debajo de 17 y se planta en todo 17.
@@ -429,9 +420,6 @@
                 </li>
                 <li class="reglas__item">
                     Al doblar, recibes una sola carta y termina tu turno.
-                </li>
-                <li class="reglas__item">
-                    Dividir una pareja crea dos manos con apuestas iguales.
                 </li>
                 <li class="reglas__item">
                     Las acciones disponibles dependen del estado de la ronda.
@@ -473,33 +461,78 @@
             id="apis"
             aria-labelledby="titulo-apis"
         >
-            <h2 class="apis__title" id="titulo-apis">
-                APIs previstas para el proyecto
-            </h2>
+        <h2 class="apis__title" id="titulo-apis">
+            APIs utilizadas en el proyecto
+        </h2>
 
-            <article class="api api--cartas">
-                <h3 class="api__title">Deck of Cards API</h3>
+        <article class="api api--cartas">
+            <h3 class="api__title">Deck of Cards API</h3>
 
-                <p class="api__description">
-                    Servicio previsto para crear la baraja y obtener cartas.
-                    El JavaScript también incluye un mazo local de respaldo.
-                </p>
+        <p class="api__description">
+            La aplicación consulta este servicio para crear el mazo
+            y obtener cartas. También dispone de un mazo local
+            de respaldo si la consulta falla.
+        </p>
 
-                <ul class="api__endpoints">
-                    <li class="api__endpoint">
-                        <code class="api__code">GET /v1/deck</code>:
-                        crear el mazo.
-                    </li>
-                    <li class="api__endpoint">
-                        <code class="api__code">GET /v1/draw</code>:
-                        extraer cartas.
-                    </li>
-                    <li class="api__endpoint">
-                        <code class="api__code">GET /v1/shuffle</code>:
-                        barajar el mazo.
-                    </li>
-                </ul>
-            </article>
+        <p class="api__documentation">
+            <a
+                class="api__link"
+                href="https://www.oanor.com/api/cards-api"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Consultar documentación de Deck of Cards API
+                (se abre en otra pestaña)
+            </a>
+        </p>
+
+        <ul class="api__endpoints">
+            <li class="api__endpoint">
+                <code class="api__code">GET /v1/deck</code>:
+                crear el mazo.
+            </li>
+            <li class="api__endpoint">
+                <code class="api__code">GET /v1/draw</code>:
+                extraer cartas.
+            </li>
+        </ul>
+    </article>
+
+    <article class="api api--estrategia">
+        <h3 class="api__title">Blackjack Strategy API</h3>
+
+        <p class="api__description">
+            La aplicación consulta este servicio para obtener
+            recomendaciones de jugada y probabilidades del crupier.
+            Si la consulta falla, utiliza recomendaciones simplificadas
+            y una tabla local de probabilidades aproximadas.
+        </p>
+
+        <p class="api__documentation">
+            <a
+                class="api__link"
+                href="https://www.oanor.com/api/blackjack-api"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Consultar documentación de Blackjack Strategy API
+                (se abre en otra pestaña)
+            </a>
+        </p>
+
+        <ul class="api__endpoints">
+            <li class="api__endpoint">
+                <code class="api__code">GET /v1/strategy</code>:
+                consultar una jugada recomendada.
+            </li>
+            <li class="api__endpoint">
+                <code class="api__code">GET /v1/dealer-odds</code>:
+                consultar la probabilidad aproximada de que
+                el crupier supere 21.
+            </li>
+        </ul>
+    </article>
+</section>
 
             <article class="api api--estrategia">
                 <h3 class="api__title">Blackjack Strategy API</h3>
