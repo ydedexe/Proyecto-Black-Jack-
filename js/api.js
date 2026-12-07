@@ -1,34 +1,70 @@
-const API_KEY_CARTAS = 'PEGAR_AQUI_LA_KEY_DE_CARTAS';
-const API_KEY_ESTRATEGIA = 'PEGAR_AQUI_LA_KEY_DE_ESTRATEGIA';
-const URL_CARTAS = 'https://api.oanor.com/cards-api/v1';
-const URL_ESTRATEGIA = 'https://api.oanor.com/blackjack-api/v1';
+// =====================================================================
+// api.js — Todo lo relacionado con las APIs (Cards y Blackjack Strategy)
+//
+// Basado en App.js, con los mismos nombres.
+// Las keys y las direcciones están en config.js
+//
+// Usa cosas de OTROS archivos (solo cuando se ejecutan las funciones):
+//   - interfaz.js: mostrarError, ocultarError, sugerenciaP, probabilidadOut
+//   - juego.js: manoJugador, manoCrupier, calcularMano, valorCarta
+// =====================================================================
 
+// ================== ESTADO DEL MAZO ==================
 let mazoLocal = [];
 let idMazoApi = null;
 let cartasRestantes = 0;
 
-// Llamdas a las Apis
+// ================== LLAMADAS A LAS APIs ==================
+// Mensajes para el usuario según el código de error HTTP
+const MENSAJES_ERROR = {
+    401: 'La API key no es válida o falta.',
+    402: 'No hay una suscripción activa para esta API.',
+    403: 'La API key no tiene permiso para esta API.',
+    404: 'La API no encontró lo que se pidió.',
+    429: 'Se hicieron demasiadas peticiones a la API. Espera unos segundos.',
+    500: 'El servidor de la API tiene problemas. Intenta más tarde.'
+};
+
+// El plan gratis permite 2 peticiones por segundo: se deja una pausa entre llamadas
+const PAUSA_ENTRE_LLAMADAS = 550;
+let ultimaLlamada = 0;
+
+const esperar = (ms) => new Promise((resolver) => setTimeout(resolver, ms));
+
 const llamarApi = async (base, key, ruta, parametros = {}) => {
     const consulta = new URLSearchParams(parametros).toString();
     const url = `${base}${ruta}${consulta ? '?' + consulta : ''}`;
+
+    // Pausa para no pasar el límite de peticiones por segundo
+    const falta = ultimaLlamada + PAUSA_ENTRE_LLAMADAS - Date.now();
+    if (falta > 0) await esperar(falta);
+    ultimaLlamada = Date.now();
+
     console.log('Url de la peticion', url);
-    const respuesta = await fetch(url, { headers: { 'x-oanor-key': key } });
+    let respuesta;
+    try {
+        respuesta = await fetch(url, { headers: { 'x-oanor-key': key } });
+    } catch (error) {
+        throw new Error('No hay conexión con el servidor de la API.');
+    }
     if (!respuesta.ok) {
-        throw new Error(`Error ${respuesta.status} en ${ruta}`);
+        const mensaje = MENSAJES_ERROR[respuesta.status]
+            ?? (respuesta.status >= 500 ? MENSAJES_ERROR[500] : `Error ${respuesta.status} en ${ruta}.`);
+        throw new Error(mensaje);
     }
     const datos = await respuesta.json();
     console.log('Respuesta de', ruta, datos);
     return datos;
 };
 
-// nombres
+// ================== CARTAS (Deck of Cards API) ==================
 const NOMBRES_VALOR = { ACE: 'A', KING: 'K', QUEEN: 'Q', JACK: 'J', '0': '10', '1': 'A' };
 const SIMBOLOS_PALO = {
     S: '♠', SPADES: '♠', H: '♥', HEARTS: '♥',
     D: '♦', DIAMONDS: '♦', C: '♣', CLUBS: '♣'
 };
 
-//Convierte cartas
+// Convierte lo que devuelva la API a un formato único
 const normalizarCarta = (carta) => {
     let valor = String(carta.value ?? carta.rank ?? String(carta.code ?? '?').slice(0, -1)).toUpperCase();
     valor = NOMBRES_VALOR[valor] ?? valor;
@@ -37,9 +73,12 @@ const normalizarCarta = (carta) => {
     return { valor, palo: SIMBOLOS_PALO[palo] ?? palo, imagen };
 };
 
+// Saca la lista de cartas de la respuesta (viene dentro de "data")
 const extraerCartas = (datos) => {
     if (Array.isArray(datos)) return datos;
-    return datos.cards ?? datos.draw ?? datos.data ?? [];
+    const info = datos.data ?? datos;
+    if (Array.isArray(info)) return info;
+    return info.cards ?? info.draw ?? [];
 };
 
 const crearMazoLocal = () => {
@@ -71,35 +110,53 @@ const prepararMazo = async () => {
         }
     } catch (error) {
         console.warn('No se pudo usar la API de cartas, se usa mazo local.', error);
+        mostrarError(`${error.message} Se usa el mazo local.`);
     }
 };
 
-const sacarCarta = async () => {
-    let carta = null;
+// Saca varias cartas en UNA sola llamada (sirve para repartir las 4 iniciales)
+const sacarCartas = async (cantidad = 1) => {
+    let cartas = [];
     if (idMazoApi) {
         try {
-            const datos = await llamarApi(URL_CARTAS, API_KEY_CARTAS, '/draw', { deck_id: idMazoApi, count: 1 });
-            const cartas = extraerCartas(datos);
-            if (cartas.length > 0) carta = normalizarCarta(cartas[0]);
+            const datos = await llamarApi(URL_CARTAS, API_KEY_CARTAS, '/draw', { deck_id: idMazoApi, count: cantidad });
+            cartas = extraerCartas(datos).map(normalizarCarta);
         } catch (error) {
             console.warn('Falló /draw, se usa mazo local.', error);
+            mostrarError(`${error.message} Se usa el mazo local.`);
             idMazoApi = null;
         }
     }
-    if (!carta) {
+    // Si la API no dio todas las cartas, se completa con el mazo local
+    while (cartas.length < cantidad) {
         if (mazoLocal.length === 0) mazoLocal = crearMazoLocal();
-        carta = mazoLocal.pop();
+        cartas.push(mazoLocal.pop());
     }
-    cartasRestantes--;
-    return carta;
+    cartasRestantes -= cantidad;
+    return cartas.slice(0, cantidad);
 };
 
-// Asistente(Blackjack Strategy API) 
+const sacarCarta = async () => {
+    const cartas = await sacarCartas(1);
+    return cartas[0];
+};
+
+// ================== ASISTENTE (Blackjack Strategy API) ==================
+// La API responde la jugada en inglés; aquí se muestra en español
+const JUGADAS = {
+    hit: 'Pedir carta',
+    stand: 'Plantarse',
+    double: 'Doblar apuesta',
+    split: 'Dividir pareja (en esta versión no se puede dividir)'
+};
+
 const textoDeRespuesta = (datos) => {
     if (typeof datos === 'string') return datos;
     const info = datos.data ?? datos; // la respuesta viene dentro de "data"
     const candidato = info.action_label ?? info.recommendation ?? info.action ?? info.move ?? info.advice ?? info.strategy;
-    return candidato ? String(candidato) : JSON.stringify(datos);
+    if (!candidato) return JSON.stringify(datos);
+    const texto = String(candidato);
+    return JUGADAS[texto.toLowerCase()] ?? texto;
 };
 
 // Recomendación simple por si la API falla
@@ -130,6 +187,7 @@ const consultarSugerencia = async () => {
         sugerenciaP.textContent = `Jugada recomendada: ${textoDeRespuesta(datos)}`;
     } catch (error) {
         console.warn('Falló /strategy, se usa cálculo local.', error);
+        mostrarError(`${error.message} Se usa el cálculo local.`);
         sugerenciaP.textContent = `Jugada recomendada (cálculo local): ${sugerenciaLocal()}`;
     }
 };
@@ -148,9 +206,10 @@ const consultarProbabilidad = async () => {
         });
         const info = datos.data ?? datos; // la respuesta viene dentro de "data"
         const bust = info.bust_probability_pct ?? info.bust ?? info.bust_probability ?? info.probability ?? info.bust_chance;
-        probabilidadOut.textContent = bust !== undefined ? String(bust) : textoDeRespuesta(datos);
+        probabilidadOut.textContent = bust !== undefined ? `${bust}%` : textoDeRespuesta(datos);
     } catch (error) {
         console.warn('Falló /dealer-odds, se usa tabla local.', error);
+        mostrarError(`${error.message} Se usa la tabla local.`);
         const valor = ['J', 'Q', 'K'].includes(cartaCrupier) ? '10' : cartaCrupier;
         probabilidadOut.textContent = `${PROBABILIDAD_LOCAL[valor]}% (aprox. local)`;
     }

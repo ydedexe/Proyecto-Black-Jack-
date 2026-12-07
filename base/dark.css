@@ -1,0 +1,140 @@
+/* =====================================================================
+   dark.css — Tema oscuro
+   Se activa cuando <html> tiene data-theme="dark" (lo pone el JS).
+   Debe ir AL FINAL de main.css para poder sobrescribir los componentes:
+       @import url("base/dark.css");
+   ===================================================================== */
+
+/* ================== BOTÓN PARA CAMBIAR DE TEMA ==================
+   Va dentro del header (de preferencia, al final de header__nav). */
+.header__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    color: var(--color-white);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.header__toggle:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: rotate(20deg);
+}
+
+.header__toggle:focus-visible {
+    outline: 3px solid var(--color-secondary);
+    outline-offset: 2px;
+}
+
+/* Cambio suave entre los dos temas */
+body {
+    transition: background-color var(--transition-medium), color var(--transition-medium);
+}
+
+/* ================== VARIABLES DEL TEMA OSCURO ================== */
+[data-theme="dark"] {
+    color-scheme: dark; /* campos y barras de desplazamiento también se ven oscuros */
+
+    --color-background: #0d1511;
+    --color-surface: #16241c;      /* fondo de las tarjetas y paneles */
+    --color-text: #e3ebe6;
+    --color-text-light: #a8bab0;
+    --color-title: #8fd6ad;        /* títulos y textos que antes eran verde oscuro */
+    --color-border: #2c4538;
+
+    --color-success: #4cc27a;
+    --color-danger: #ff7b72;
+    --color-danger-light: #3b1d1b;
+
+    --color-felt: #08402a;         /* tapete */
+    --color-felt-light: #0b5a3a;
+}
+
+/* ================== PANELES Y TARJETAS ================== */
+[data-theme="dark"] .apuesta__fieldset,
+[data-theme="dark"] .asistente,
+[data-theme="dark"] .resultado,
+[data-theme="dark"] .historial,
+[data-theme="dark"] .reglas,
+[data-theme="dark"] .apis .api,
+[data-theme="dark"] .equipo {
+    background-color: var(--color-surface);
+}
+
+[data-theme="dark"] .apuesta__fieldset,
+[data-theme="dark"] .reglas__payments {
+    border-color: var(--color-border);
+}
+
+/* ================== TÍTULOS Y TEXTOS DESTACADOS ================== */
+[data-theme="dark"] .mesa__title,
+[data-theme="dark"] .historial__title,
+[data-theme="dark"] .reglas__title,
+[data-theme="dark"] .apis__title,
+[data-theme="dark"] .equipo__title,
+[data-theme="dark"] .resultado__title,
+[data-theme="dark"] .asistente__title,
+[data-theme="dark"] .api__title,
+[data-theme="dark"] .apuesta__legend,
+[data-theme="dark"] .asistente__value,
+[data-theme="dark"] .reglas__summary,
+[data-theme="dark"] .api__code,
+[data-theme="dark"] .api__link {
+    color: var(--color-title);
+}
+
+/* ================== CAMPO DE APUESTA ================== */
+[data-theme="dark"] .apuesta__input {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+[data-theme="dark"] .apuesta__input:focus {
+    border-color: var(--color-title);
+    box-shadow: 0 0 0 3px rgba(143, 214, 173, 0.3);
+}
+
+/* ================== BOTONES ================== */
+/* El botón dorado conserva el texto oscuro */
+[data-theme="dark"] .boton--principal {
+    color: #1f2933;
+}
+
+[data-theme="dark"] .boton--consulta {
+    background-color: var(--color-surface);
+    color: var(--color-title);
+    border-color: var(--color-title);
+}
+
+[data-theme="dark"] .boton--consulta:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+[data-theme="dark"] .boton:disabled {
+    background-color: #2a3a31;
+    color: #7d8f85;
+    border-color: #2a3a31;
+}
+
+/* ================== CARTAS ================== */
+/* Las cartas siguen siendo blancas (como cartas reales): el texto debe ser oscuro */
+[data-theme="dark"] .mano__card {
+    color: #1f2933;
+}
+
+[data-theme="dark"] .mano__card--hidden {
+    color: var(--color-secondary);
+}
+
+[data-theme="dark"] .mano__card--placeholder {
+    color: var(--color-white);
+}
